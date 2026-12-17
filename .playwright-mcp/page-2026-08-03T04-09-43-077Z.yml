@@ -1,0 +1,66 @@
+- generic [ref=f1e3]:
+  - generic [ref=f1e4]:
+    - heading "Excalidraw Canvas" [level=1] [ref=f1e5]
+    - generic [ref=f1e6]:
+      - generic [ref=f1e7]: Connected
+      - button "Sync to Backend" [ref=f1e11] [cursor=pointer]
+      - button "Clear Canvas" [ref=f1e12] [cursor=pointer]
+  - generic [ref=f1e15]:
+    - generic:
+      - generic:
+        - generic:
+          - button [ref=f1e18] [cursor=pointer]
+          - region "Shapes":
+            - generic [ref=f1e25]:
+              - generic: To move canvas, hold mouse wheel or spacebar while dragging, or use the hand tool
+              - heading "Shapes" [level=2] [ref=f1e26]
+              - generic [ref=f1e27]:
+                - generic "Keep selected tool active after drawing — Q" [ref=f1e28] [cursor=pointer]:
+                  - checkbox "Keep selected tool active after drawing"
+                - generic "Hand (panning tool) — H" [ref=f1e37] [cursor=pointer]:
+                  - radio "Hand (panning tool) — H"
+                - generic "Selection — V or 1" [ref=f1e46] [cursor=pointer]:
+                  - radio "Selection" [checked]
+                  - generic [ref=f1e47]: "1"
+                - generic "Rectangle — R or 2" [ref=f1e54] [cursor=pointer]:
+                  - radio "Rectangle"
+                  - generic [ref=f1e55]: "2"
+                - generic "Diamond — D or 3" [ref=f1e61] [cursor=pointer]:
+                  - radio "Diamond"
+                  - generic [ref=f1e62]: "3"
+                - generic "Ellipse — O or 4" [ref=f1e68] [cursor=pointer]:
+                  - radio "Ellipse"
+                  - generic [ref=f1e69]: "4"
+                - generic "Arrow — A or 5" [ref=f1e75] [cursor=pointer]:
+                  - radio "Arrow"
+                  - generic [ref=f1e76]: "5"
+                - generic "Line — L or 6" [ref=f1e83] [cursor=pointer]:
+                  - radio "Line"
+                  - generic [ref=f1e84]: "6"
+                - generic "Draw — P or 7" [ref=f1e87] [cursor=pointer]:
+                  - radio "Draw"
+                  - generic [ref=f1e88]: "7"
+                - generic "Text — T or 8" [ref=f1e94] [cursor=pointer]:
+                  - radio "Text"
+                  - generic [ref=f1e95]: "8"
+                - generic "Insert image — 9" [ref=f1e102] [cursor=pointer]:
+                  - radio "Insert image"
+                  - generic [ref=f1e103]: "9"
+                - generic "Eraser — E or 0" [ref=f1e110] [cursor=pointer]:
+                  - radio "Eraser"
+                  - generic [ref=f1e111]: "0"
+                - button "More tools" [ref=f1e119] [cursor=pointer]
+          - generic "Library" [ref=f1e126]:
+            - checkbox "Library"
+      - contentinfo:
+        - region [ref=f1e135]:
+          - heading "Canvas actions" [level=2] [ref=f1e136]
+          - generic [ref=f1e138]:
+            - button "Zoom out" [ref=f1e139] [cursor=pointer]
+            - button "Reset zoom" [ref=f1e143] [cursor=pointer]: 100%
+            - button "Zoom in" [ref=f1e144] [cursor=pointer]
+          - generic [ref=f1e148]:
+            - button "Undo" [disabled] [ref=f1e151]
+            - button "Redo" [disabled] [ref=f1e157]
+        - button "Help" [ref=f1e162] [cursor=pointer]
+    - generic [ref=f1e168]: Drawing canvas
