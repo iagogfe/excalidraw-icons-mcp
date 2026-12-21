@@ -6,6 +6,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import logger from './utils/logger.js';
+import { rateLimit } from './utils/rateLimit.js';
 import {
   elements,
   files,
@@ -72,9 +73,12 @@ function broadcast(message: WebSocketMessage): void {
   });
 }
 
+// Quantificadores limitados evitam backtracking polinomial (ReDoS) em entradas com muito espaco.
+const BR_TAG = /<\s{0,16}b\s{0,16}r\s{0,16}\/?\s{0,16}>/gi;
+
 function normalizeLineBreakMarkup(text: string): string {
   return text
-    .replace(/<\s*b\s*r\s*\/?\s*>/gi, '\n')
+    .replace(BR_TAG, '\n')
     .replace(/\n{3,}/g, '\n\n');
 }
 
@@ -332,7 +336,7 @@ app.put('/api/elements/:id', (req: Request, res: Response) => {
       const existingOriginalText = typeof existingElement.originalText === 'string'
         ? existingElement.originalText
         : '';
-      const existingOriginalHasBr = /<\s*b\s*r\s*\/?\s*>/i.test(existingOriginalText);
+      const existingOriginalHasBr = /<\s{0,16}b\s{0,16}r\s{0,16}\/?\s{0,16}>/i.test(existingOriginalText);
       const normalizedExistingText = normalizeLineBreakMarkup(existingText);
       const normalizedExistingOriginalText = normalizeLineBreakMarkup(existingOriginalText);
 
@@ -1182,7 +1186,7 @@ app.get('/api/snapshots/:name', (req: Request, res: Response) => {
 });
 
 // Serve the frontend
-app.get('/', (req: Request, res: Response) => {
+app.get('/', rateLimit(120, 60_000), (req: Request, res: Response) => {
   const htmlFile = path.join(__dirname, '../dist/frontend/index.html');
   res.sendFile(htmlFile, (err) => {
     if (err) {

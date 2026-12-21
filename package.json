@@ -20,7 +20,7 @@
     "test:bind": "npm run build:server && node scripts/check-local-bind.mjs",
     "test:libraries": "npm run build:server && node scripts/test-libraries.mjs",
     "test:conventions": "npm run build:server && node scripts/test-conventions.mjs",
-    "test:ci": "npm run build:server && node scripts/test-conventions.mjs && node scripts/test-cache-path.mjs && node scripts/test-libraries.mjs && node scripts/check-local-bind.mjs",
+    "test:ci": "npm run build:server && node scripts/test-conventions.mjs && node scripts/test-cache-path.mjs && node scripts/test-security-fixes.mjs && node scripts/test-libraries.mjs && node scripts/check-local-bind.mjs",
     "type-check": "npx tsc --noEmit",
     "test:arrow-drag": "npm run build && node scripts/test-arrow-drag.mjs",
     "test:cache-path": "npm run build:server && node scripts/test-cache-path.mjs",
@@ -37,7 +37,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "simple-icons": "^16.24.1",
-    "ws": "^8.14.2",
+    "ws": "^8.23.0",
     "zod": "^4.2.0"
   },
   "devDependencies": {

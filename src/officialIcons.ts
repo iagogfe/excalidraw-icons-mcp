@@ -373,8 +373,10 @@ async function resolveIconify(ref: string): Promise<{ data: Buffer; mimeType: st
     throw new Error(`Invalid iconify ref: "${ref}"`);
   }
 
-  if (fs.existsSync(resolvedCache)) {
+  try {
     return { data: fs.readFileSync(resolvedCache), mimeType: 'image/svg+xml' };
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
   }
 
   const [prefix, name] = full.split(':');
@@ -382,7 +384,10 @@ async function resolveIconify(ref: string): Promise<{ data: Buffer; mimeType: st
   if (!res.ok) throw new Error(`Iconify fetch failed for "${ref}": ${res.status}`);
   const svg = await res.text();
   fs.mkdirSync(ICONIFY_CACHE_ROOT, { recursive: true });
-  fs.writeFileSync(resolvedCache, svg, 'utf-8');
+  // Escrita atomica: arquivo temporario exclusivo ('wx') + rename.
+  const tmp = `${resolvedCache}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmp, svg, { encoding: 'utf-8', flag: 'wx' });
+  fs.renameSync(tmp, resolvedCache);
   return { data: Buffer.from(svg, 'utf-8'), mimeType: 'image/svg+xml' };
 }
 
