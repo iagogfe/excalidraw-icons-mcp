@@ -13,7 +13,9 @@ public/dist/
 
 # Editor artifacts
 .cursor/
-.claude/
+.claude/*
+!.claude/padrao.json
+!.claude/skills/
 .agent/
 .agents/
 
@@ -22,7 +24,10 @@ public/dist/
 
 .DS_Store
 
-docs/
+docs/*
+!docs/PRODUCT.md
+!docs/SECURITY.md
+!docs/DESIGN.md
 node_modules
 results.tsv
 autosearch-hitl-results.tsv

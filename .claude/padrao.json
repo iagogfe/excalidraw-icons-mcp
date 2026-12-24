@@ -1,0 +1,14 @@
+{
+  "versao": 1,
+  "aplicado": "2026-12-24",
+  "preset": "medio",
+  "linear": { "time": "LAB", "projeto": "excalidraw-icons-mcp", "id": "0dc8097c-5a5e-4be7-b0c0-fb350976152a" },
+  "pendencias": [
+    "confirmar preset de segurança e itens (inferido, confirmar) de docs/",
+    "secret scanning e push protection desligados no GitHub",
+    "CLAUDE.md passa de 150 linhas: mover Code style e afins para docs/",
+    "WebSocket do canvas não confere Origin (PRs #16 e #17 abertas)",
+    "imagens Docker não copiam icons/: ícones Kubernetes empacotados ficam de fora",
+    "test:bind falha às vezes com a máquina carregada (limite de 2,5 s)"
+  ]
+}
