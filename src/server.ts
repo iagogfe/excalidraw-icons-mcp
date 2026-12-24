@@ -48,8 +48,9 @@ app.use(express.json({ limit: '10mb' }));
 // Serve static files from the build directory
 const staticDir = path.join(__dirname, '../dist');
 app.use(express.static(staticDir));
-// Also serve frontend assets
-app.use(express.static(path.join(__dirname, '../dist/frontend')));
+// Also serve frontend assets. index: false para GET / cair na rota com rate limit;
+// sem isso o static respondia o index.html antes dela.
+app.use(express.static(path.join(__dirname, '../dist/frontend'), { index: false }));
 // Serve Excalidraw fonts so the font subsetting worker can fetch them for export
 app.use('/assets/fonts', express.static(
   path.join(__dirname, '../node_modules/@excalidraw/excalidraw/dist/prod/fonts')
