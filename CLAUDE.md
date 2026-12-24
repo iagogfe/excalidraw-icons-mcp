@@ -1,5 +1,9 @@
 # excalidraw-icons-mcp
 
+Cada linha deste arquivo existe porque um agente errou ou erraria isso. Errou de novo →
+linha nova ou script. Linha que não previne erro → apagar. Conhecimento de feature vai
+para `docs/`, lido quando a tarefa toca o assunto.
+
 MCP server for Excalidraw with vendor-icon search (AWS/Azure/GCP/OCI/Kubernetes),
 plus a canvas server the MCP talks to over HTTP. TypeScript, Node >= 20, npm.
 Public repository, MIT.
@@ -19,7 +23,8 @@ but has never been published.
 
 ## CI
 
-Four workflows, all self-contained. The style gate is vendored under
+Five workflows, all self-contained (the fifth, `npm-publish.yml`, runs on release
+or manual dispatch). The style gate is vendored under
 `.github/actions/gate-estilo`, and changes to it have to be carried across by
 hand when the shared implementation changes.
 
@@ -49,6 +54,38 @@ The CI runs `test:ci` on Node 22 and `test:e2e:ci` with Chromium. The individual
 `test:*` scripts remain useful for local feedback, while the style gate covers
 the repository-wide heuristics described below. Comments, dependency design
 and structure still depend on review rather than an automated rule.
+
+## Verificação obrigatória
+
+- Antes de dizer pronto: testes + `bash scripts/verify.sh` (skill `verify` em `.claude/skills/`).
+- Mudou a UI do canvas: screenshot desktop e 390px em `http://127.0.0.1:<porta>`.
+- Depois do merge, conferir o run do workflow Docker antes de dizer "publicado".
+
+## Onde estão as coisas
+
+- Produto e decisões: `docs/PRODUCT.md`. Segurança: `docs/SECURITY.md`. Design: `docs/DESIGN.md`.
+- Não há staging nem app hospedado: merge na `main` publica as duas imagens no ghcr.io.
+
+## Gotchas que já causaram erro
+
+- `POST /api/elements/sync` apaga tudo e grava o que a aba mandou: aba desatualizada some com elementos.
+- Seta presa (`startElementId`/`endElementId`) num elemento `line` quebra o frontend e o sync apaga o batch. Use `points` sem bind.
+- Seta carregada com `points[0] != [0,0]` some no primeiro arraste (`test:arrow-drag`).
+- Mermaid só converte no navegador: `npm run build` não prova bump de dependência, rode `test:e2e:ci`.
+- Não rode `npm audit fix --force`: ele rebaixa o Excalidraw (breaking). Use `overrides` no `package.json`.
+- Packs AWS/Azure/GCP/OCI em `icons/` são do usuário: nunca commitar (licença).
+- Import/export de arquivo só dentro de `EXCALIDRAW_EXPORT_DIR` (padrão: cwd).
+- Teste de fumaça resolve a imagem por `sha-<40 chars>`: manter `format=long` no `docker.yml`.
+- O pacote npm `mcp-excalidraw-server` é de outra pessoa: nome e versão vêm do `package.json`.
+- `docs/` e `.claude/` são ignorados: arquivo novo versionado ali precisa de exceção no `.gitignore`.
+- O compose da raiz fixa `container_name` e a porta 3000: para testar use `scripts/verify.compose.yml`.
+
+## Tarefas: Linear (fixo)
+
+Linear, time `Labs (LAB)`, projeto `excalidraw-icons-mcp` (id `0dc8097c-5a5e-4be7-b0c0-fb350976152a`).
+Todo trabalho tem card antes de começar. Card vai para In Progress quando o agente
+começa, e para Done com o link da PR quando o merge entra. Branch e título da PR levam
+o id (`LAB-123`). Texto do card em português simples: o board pode ser mostrado ao cliente.
 
 ## Code style
 
@@ -111,3 +148,10 @@ and structure still depend on review rather than an automated rule.
 - Structured JSON when logging for debugging / observability.
 - Plain text only for user-facing CLI output. **[gate]** — `console.log`
   outside the CLI directories is counted.
+
+## Continuous Learning (fixo)
+
+Mistake, wrong assumption, failed command or user correction → find the root cause. If it
+will recur, add one concise rule: errors go to "Gotchas" here, feature knowledge to `docs/`.
+Improve an existing rule instead of duplicating it. Skip one-off incidents. Over ~150 lines:
+move feature knowledge to `docs/` and consolidate.

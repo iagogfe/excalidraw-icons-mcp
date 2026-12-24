@@ -1,0 +1,21 @@
+# Compose só de teste: sem container_name, porta sorteada e imagens próprias,
+# para não colidir com o docker-compose.yml que a pessoa usa no dia a dia.
+services:
+  canvas:
+    build:
+      context: ..
+      dockerfile: Dockerfile.canvas
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1::3000"
+  mcp:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - EXPRESS_SERVER_URL=http://canvas:3000
+    profiles:
+      - mcp
