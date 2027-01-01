@@ -8,7 +8,7 @@ const source = fs.readFileSync(new URL('../frontend/src/logSafe.ts', import.meta
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } });
 const { logSafe } = await import(`data:text/javascript,${encodeURIComponent(outputText)}`);
 
-assert.strictEqual(logSafe('a\nb\r\x1b[31mc'), 'a b  [31mc');
+assert.strictEqual(logSafe('a\nb\r\x1b[31mc'), 'ab [31mc');
 assert.strictEqual(logSafe(3), '3');
 assert.strictEqual(logSafe(undefined), 'undefined');
 assert.strictEqual(logSafe({ type: 'x\ny' }), '{"type":"x\\ny"}');
