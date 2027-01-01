@@ -9,6 +9,7 @@ import {
 } from '@excalidraw/excalidraw'
 import type { ExcalidrawElement, NonDeleted, NonDeletedExcalidrawElement } from '@excalidraw/excalidraw/types/element/types'
 import type { MermaidConfig } from '@excalidraw/mermaid-to-excalidraw'
+import { logSafe } from './logSafe'
 // mermaidConverter (and the heavy mermaid library it pulls) is imported lazily
 // in the mermaid_convert handler so it stays out of the initial bundle.
 
@@ -446,7 +447,7 @@ function App(): JSX.Element {
         const data: WebSocketMessage = JSON.parse(event.data)
         handleWebSocketMessage(data)
       } catch (error) {
-        console.error('Error parsing WebSocket message:', error, event.data)
+        console.error('Error parsing WebSocket message:', logSafe(error), logSafe(event.data))
       }
     }
 
@@ -565,12 +566,12 @@ function App(): JSX.Element {
           break
 
         case 'elements_synced':
-          console.log(`Sync confirmed by server: ${data.count} elements`)
+          console.log(`Sync confirmed by server: ${logSafe(data.count)} elements`)
           // Sync confirmation already handled by HTTP response
           break
 
         case 'sync_status':
-          console.log(`Server sync status: ${data.count} elements`)
+          console.log(`Server sync status: ${logSafe(data.count)} elements`)
           break
 
         case 'canvas_cleared':
@@ -674,7 +675,7 @@ function App(): JSX.Element {
           break
 
         case 'set_viewport':
-          console.log('Received viewport control request', data)
+          console.log('Received viewport control request', logSafe(data))
           if (data.requestId) {
             try {
               if (data.scrollToContent) {
@@ -717,7 +718,7 @@ function App(): JSX.Element {
                 })
               })
             } catch (viewportError) {
-              console.error('Viewport control failed:', viewportError)
+              console.error('Viewport control failed:', logSafe(viewportError))
               await fetch('/api/viewport/result', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -765,10 +766,10 @@ function App(): JSX.Element {
           break
 
         default:
-          console.log('Unknown WebSocket message type:', data.type)
+          console.log('Unknown WebSocket message type:', logSafe(data.type))
       }
     } catch (error) {
-      console.error('Error processing WebSocket message:', error, data)
+      console.error('Error processing WebSocket message:', logSafe(error), logSafe(data))
     }
   }
 

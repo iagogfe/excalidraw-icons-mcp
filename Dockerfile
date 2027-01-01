@@ -3,7 +3,7 @@
 # The canvas server is optional and runs separately
 
 # Stage 1: Build backend (TypeScript compilation)
-FROM node:22-slim AS builder
+FROM node:22-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS builder
 
 WORKDIR /app
 
@@ -21,7 +21,7 @@ COPY tsconfig.json ./
 RUN npm run build:server
 
 # Stage 2: Production MCP Server
-FROM node:22-slim AS production
+FROM node:22-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS production
 
 # Create non-root user for security
 RUN addgroup --system --gid 1001 nodejs && \
