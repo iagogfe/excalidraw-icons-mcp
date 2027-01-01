@@ -383,6 +383,10 @@ async function resolveIconify(ref: string): Promise<{ data: Buffer; mimeType: st
   const res = await fetch(`https://api.iconify.design/${prefix}/${name}.svg`);
   if (!res.ok) throw new Error(`Iconify fetch failed for "${ref}": ${res.status}`);
   const svg = await res.text();
+  // O cache nao expira: um 200 que nao e SVG (pagina de erro) ficaria gravado para sempre.
+  if (!svg.trimStart().startsWith('<svg')) {
+    throw new Error(`Iconify returned non-SVG content for "${ref}": expected "<svg", got "${svg.slice(0, 40)}"`);
+  }
   fs.mkdirSync(ICONIFY_CACHE_ROOT, { recursive: true });
   // Escrita atomica: arquivo temporario exclusivo ('wx') + rename.
   const tmp = `${resolvedCache}.${process.pid}.${Date.now()}.tmp`;
