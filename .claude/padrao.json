@@ -7,7 +7,6 @@
     "confirmar preset de segurança e itens (inferido, confirmar) de docs/",
     "secret scanning e push protection desligados no GitHub",
     "CLAUDE.md passa de 150 linhas: mover Code style e afins para docs/",
-    "WebSocket do canvas não confere Origin (PRs #16 e #17 abertas)",
     "imagens Docker não copiam icons/: ícones Kubernetes empacotados ficam de fora",
     "test:bind falha às vezes com a máquina carregada (limite de 2,5 s)"
   ]

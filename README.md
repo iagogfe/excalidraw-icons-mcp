@@ -149,6 +149,9 @@ The MCP server runs over stdio and can be configured with any MCP-compatible cli
 |----------|-------------|---------|
 | `EXPRESS_SERVER_URL` | URL of the canvas server | `http://127.0.0.1:3000` |
 | `ENABLE_CANVAS_SYNC` | Enable real-time canvas sync | `true` |
+| `CANVAS_ALLOWED_ORIGINS` | Canvas server only: extra browser origins allowed to open the WebSocket, comma-separated (`http://my-box.lan:3000,https://draw.example.com`) | empty |
+
+The canvas accepts WebSocket connections from its own page opened as `localhost`, an IP address or the configured `HOST`, and from clients that send no `Origin` header (scripts, the MCP server). Opening it through any other name (a LAN hostname, a reverse proxy domain) requires listing that origin in `CANVAS_ALLOWED_ORIGINS`.
 
 ---
 

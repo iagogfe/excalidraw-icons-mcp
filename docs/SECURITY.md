@@ -25,7 +25,7 @@ infraestrutura privada) e a cadeia de publicação das imagens e do pacote.
 - Actions pinadas por SHA. Imagem roda sem root. Gates de CI e segurança antes de publicar.
 
 ## Lacunas conhecidas
-- O WebSocket não confere o `Origin` (há PRs abertas sobre isso: #16 e #17).
+- O WebSocket confere o `Origin` (`src/utils/wsOrigin.ts`). Cliente sem `Origin` é aceito, e a API REST segue sem autenticação.
 
 ## Diferenças do preset
 Sem hash de senha, rate limit de login nem auditoria de admin: não existem essas superfícies.
