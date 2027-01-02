@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import logger from './utils/logger.js';
 import { rateLimit } from './utils/rateLimit.js';
+import { isAllowedWsOrigin, parseAllowedOrigins } from './utils/wsOrigin.js';
 import {
   elements,
   files,
@@ -40,7 +41,20 @@ const app = express();
 app.disable('etag');
 app.disable('x-powered-by');
 const server = createServer(app);
-const wss = new WebSocketServer({ server });
+const allowedOrigins = parseAllowedOrigins(process.env.CANVAS_ALLOWED_ORIGINS);
+if (allowedOrigins.invalid.length > 0) {
+  logger.warn('Ignoring CANVAS_ALLOWED_ORIGINS entries, expected http(s)://host[:port]', { invalid: allowedOrigins.invalid });
+}
+const wss = new WebSocketServer({
+  server,
+  // Sem isto qualquer site aberto no navegador le e recebe o desenho (CSWSH).
+  verifyClient: ({ req }, done) => {
+    const { origin, host } = req.headers;
+    if (isAllowedWsOrigin(origin, host, process.env.HOST || '127.0.0.1', allowedOrigins.allowed)) return done(true);
+    logger.warn('Rejected WebSocket upgrade; add the origin to CANVAS_ALLOWED_ORIGINS if it is yours', { origin, host });
+    done(false, 403, 'Forbidden origin');
+  }
+});
 
 // Middleware
 app.use(express.json({ limit: '10mb' }));

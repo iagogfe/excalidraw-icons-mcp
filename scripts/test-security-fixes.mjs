@@ -51,3 +51,4 @@ const t = Date.now();
 '<' .concat(' '.repeat(50000), 'b').replace(BR, '');
 assert.ok(Date.now() - t < 500, 'entrada longa nao pode travar');
 console.log('OK — rate limit e regex de <br>');
+await import('./test-ws-origin.mjs');
